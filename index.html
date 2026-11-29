@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>J.A.R.V.I.S. Command Center</title>
+<style>
+:root {
+  --blue:#35c9ff;
+  --cyan:#8beaff;
+  --bg:#050b14;
+  --panel:#0c1929;
+  --muted:#91a9bd;
+  --line:rgba(53,201,255,.2);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  padding:20px;
+  background:radial-gradient(ellipse at top,#102b45 0%,#07111f 48%,#03070d 100%);
+  color:#eaf8ff;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding:8px 0 18px;
+}
+.brand {letter-spacing:4px;font-size:19px;font-weight:800}
+.brand span {color:var(--blue)}
+.status {color:#70edc0;font-size:10px;letter-spacing:2px}
+.hero {
+  text-align:center;
+  padding:35px 10px 25px;
+}
+.orb {
+  width:125px;height:125px;border-radius:50%;
+  margin:0 auto 20px;
+  border:1px solid var(--blue);
+  box-shadow:0 0 18px #168ecb, inset 0 0 25px #12618c;
+  display:grid;place-items:center;
+  position:relative;
+  animation:pulse 3s infinite;
+}
+.orb:before,.orb:after {
+  content:"";position:absolute;border:1px solid #35c9ff55;
+  border-radius:50%;inset:-10px;
+}
+.orb:after {inset:-20px;border-style:dashed}
+.orb strong {font-size:30px;color:var(--cyan);letter-spacing:3px}
+@keyframes pulse {
+  50% {box-shadow:0 0 32px #168ecb,inset 0 0 35px #12618c}
+}
+h1 {font-size:27px;margin:8px 0}
+.subtitle {color:var(--muted);font-size:13px}
+.clock {color:var(--cyan);font-size:13px;letter-spacing:2px;margin-top:14px}
+.section-title {
+  font-size:11px;letter-spacing:3px;color:var(--blue);
+  margin:22px 0 12px;
+}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card {
+  background:linear-gradient(145deg,#10243a,#091421);
+  border:1px solid var(--line);border-radius:15px;
+  padding:17px 14px;min-height:110px;
+  color:inherit;text-align:left;width:100%;
+  cursor:pointer;
+}
+.card:active {transform:scale(.98);border-color:var(--blue)}
+.card .symbol {font-size:23px;color:var(--cyan)}
+.card h3 {font-size:14px;margin:12px 0 5px}
+.card p {font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+.panel {
+  background:#0b1928;border:1px solid var(--line);
+  border-radius:15px;padding:17px;margin-top:12px;
+}
+.panel h2 {font-size:16px;margin:0 0 10px}
+.muted {color:var(--muted);font-size:12px;line-height:1.6}
+button.action {
+  background:linear-gradient(100deg,#087bb4,#16b9e9);
+  color:white;border:0;border-radius:10px;
+  padding:12px 16px;font-weight:700;margin-top:10px;
+  cursor:pointer;
+}
+input {
+  width:100%;background:#06101c;color:white;
+  border:1px solid var(--line);border-radius:9px;
+  padding:13px;font-size:14px;margin-top:8px;
+}
+.task {display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.task input {width:auto;margin:0}
+.task.done span {text-decoration:line-through;color:var(--muted)}
+#moduleContent {min-height:150px}
+footer {text-align:center;color:#627d92;font-size:10px;letter-spacing:2px;padding:28px 0 12px}
+.hidden {display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">J.A.R.V.<span>I.S.</span></div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<section class="hero">
+  <div class="orb"><strong>AI</strong></div>
+  <h1>Good day, Boss.</h1>
+  <div class="subtitle">Your personal command center is ready.</div>
+  <div class="clock" id="clock">INITIALIZING...</div>
+</section>
+
+<div class="section-title">COMMAND MODULES</div>
+<div class="grid">
+  <button class="card" onclick="openModule('voice')">
+    <div class="symbol">◉</div><h3>Voice Command</h3>
+    <p>Speak or enter a command</p>
+  </button>
+  <button class="card" onclick="openModule('briefing')">
+    <div class="symbol">◷</div><h3>Daily Briefing</h3>
+    <p>Plan your day and priorities</p>
+  </button>
+  <button class="card" onclick="openModule('business')">
+    <div class="symbol">◇</div><h3>Business Operations</h3>
+    <p>UNBOTHERED 3:1 headquarters</p>
+  </button>
+  <button class="card" onclick="openModule('research')">
+    <div class="symbol">⌕</div><h3>Research Lab</h3>
+    <p>Explore ideas and technology</p>
+  </button>
+  <button class="card" onclick="openModule('learning')">
+    <div class="symbol">▤</div><h3>Learning Center</h3>
+    <p>Build knowledge and skills</p>
+  </button>
+  <button class="card" onclick="openModule('tasks')">
+    <div class="symbol">☷</div><h3>Task Manager</h3>
+    <p>Organize goals and tasks</p>
+  </button>
+</div>
+
+<div class="section-title">ACTIVE MODULE</div>
+<section class="panel" id="moduleContent">
+  <h2>JARVIS Core</h2>
+  <p class="muted">All command modules are standing by. Select a module above to begin.</p>
+</section>
+
+<div class="section-title">SYSTEM DIAGNOSTICS</div>
+<section class="panel">
+  <div class="task"><span>Dashboard interface</span><span style="margin-left:auto;color:#70edc0">ONLINE</span></div>
+  <div class="task"><span>iPhone connection</span><span style="margin-left:auto;color:#ffd27a">NOT CONNECTED</span></div>
+  <div class="task"><span>Claude intelligence</span><span style="margin-left:auto;color:#ffd27a">OPEN APP TO USE</span></div>
+  <p class="muted">This dashboard works independently. Phone automation and AI connections require additional setup.</p>
+</section>
+
+<footer>J.A.R.V.I.S. • PERSONAL INTELLIGENCE SYSTEM</footer>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"}) +
+    "  •  " + now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+}
+updateClock();
+setInterval(updateClock,1000);
+
+const content = document.getElementById("moduleContent");
+
+function openModule(name) {
+  const modules = {
+    voice: `
+      <h2>Voice Command</h2>
+      <p class="muted">Enter a command below. Voice recognition depends on browser support.</p>
+      <input id="command" placeholder="What would you like JARVIS to do?">
+      <button class="action" onclick="runCommand()">Submit Command</button>
+      <button class="action" onclick="startVoice()">🎙 Try Voice</button>
+      <p class="muted" id="voiceResult">Awaiting your instruction.</p>`,
+    briefing: `
+      <h2>Daily Briefing</h2>
+      <p class="muted">Your day starts with a clear plan.</p>
+      <p>1. Review your priorities.</p><p>2. Check your tasks.</p>
+      <p>3. Choose one important goal to complete today.</p>`,
+    business: `
+      <h2>UNBOTHERED 3:1 Headquarters</h2>
+      <p class="muted">Your business command center.</p>
+      <p>• Clothing collection</p><p>• Jewelry House</p>
+      <p>• Brand development</p><p>• Product and launch planning</p>`,
+    research: `
+      <h2>Research Lab</h2>
+      <p class="muted">A place for new ideas, research, and discoveries.</p>
+      <input id="researchTopic" placeholder="Enter a topic to research">
+      <button class="action" onclick="research()">Prepare Research Topic</button>
+      <p class="muted" id="researchResult"></p>`,
+    learning: `
+      <h2>Learning Center</h2>
+      <p class="muted">Choose a skill to work on.</p>
+      <p>• Investing and trading</p><p>• Technology and AI</p>
+      <p>• Business development</p><p>• Personal growth</p>`,
+    tasks: `
+      <h2>Task Manager</h2>
+      <p class="muted">Add a task and check it off when complete.</p>
+      <input id="newTask" placeholder="Enter a task">
+      <button class="action" onclick="addTask()">+ Add Task</button>
+      <div id="taskList"></div>`
+  };
+  content.innerHTML = modules[name] || "";
+  if(name === "tasks") renderTasks();
+}
+
+function runCommand() {
+  const value = document.getElementById("command").value.trim();
+  if(!value) return;
+  document.getElementById("voiceResult").textContent =
+    "Command received: " + value + ". Open Claude to get AI assistance.";
+}
+function startVoice() {
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Speech) {
+    document.getElementById("voiceResult").textContent =
+      "Voice recognition is not available in this browser. Please type your command.";
+    return;
+  }
+  const recognition = new Speech();
+  recognition.lang = "en-US";
+  recognition.onresult = event => {
+    document.getElementById("command").value =
+      event.results[0][0].transcript;
+  };
+  recognition.onerror = () => {
+    document.getElementById("voiceResult").textContent =
+      "Voice recognition could not start. Try typing instead.";
+  };
+  recognition.start();
+}
+function research() {
+  const topic = document.getElementById("researchTopic").value.trim();
+  if(topic) document.getElementById("researchResult").textContent =
+    "Research topic saved for your next research session: " + topic;
+}
+function getTasks() {
+  try { return JSON.parse(localStorage.getItem("jarvisTasks") || "[]"); }
+  catch(e) { return []; }
+}
+function saveTasks(tasks) {
+  localStorage.setItem("jarvisTasks",JSON.stringify(tasks));
+}
+function addTask() {
+  const input = document.getElementById("newTask");
+  const value = input.value.trim();
+  if(!value) return;
+  const tasks = getTasks();
+  tasks.push({text:value,done:false});
+  saveTasks(tasks);
+  renderTasks();
+}
+function toggleTask(index) {
+  const tasks = getTasks();
+  tasks[index].done = !tasks[index].done;
+  saveTasks(tasks);
+  renderTasks();
+}
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  if(!list) return;
+  list.innerHTML = "";
+  getTasks().forEach((task,index) => {
+    const row = document.createElement("div");
+    row.className = "task" + (task.done ? " done" : "");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = task.done;
+    check.addEventListener("change",() => toggleTask(index));
+    const label = document.createElement("span");
+    label.textContent = task.text;
+    row.append(check,label);
+    list.appendChild(row);
+  });
+}
+</script>
+</body>
+</html>
